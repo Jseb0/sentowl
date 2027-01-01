@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Sentowl: see your business the way a hacker does{% endblock %}{% block kind %}home{% endblock %}
+{% block main %}
+<section class="hero">
+  <div><h1>See your business the way a hacker does</h1>
+  <p>Sentowl checks your website, code and computers for ways in, watches for attacks day and night, and blocks attackers while they're trying.</p>
+  {% if c.signups != 'closed' %}<p><a class="button big" href="/signup">{{ 'Start a free %d-day trial'|format(c.trial) if c.paid else 'Create an account' }}</a></p>{% endif %}
+  {% if c.paid %}<p class="small">Then {{ c.price_text }}. Cancel any time.</p>{% endif %}</div>
+  <figure><svg class="iris" viewBox="60 60 440 440" role="img" aria-label="An eye drawn from {{ total }} lines, one for each risk. {{ auto }} are lit up."><circle class="rim" cx="280" cy="280" r="216"/><g>{% for turn, far, lit in eye %}<line x1="280" y1="168" x2="280" y2="{{ 280 - far }}" transform="rotate({{ turn }} 280 280)"{% if lit %} class="auto"{% endif %}/>{% endfor %}</g><circle class="hole" cx="280" cy="280" r="102"/><text x="280" y="292">{{ total }}</text><text class="sub" x="280" y="322">risks tracked</text></svg>
+  <figcaption>Each line is one risk. It checks the {{ auto }} bright ones by itself and asks you about the rest.</figcaption></figure>
+</section>
+<section><h2>What it checks by itself</h2>
+<dl class="what">
+<div><dt>Your website and domain</dt><dd>Weak encryption, old software, fake emails in your name, lookalike addresses and a domain about to run out. Once you prove the site is yours, it also looks for exposed files, admin pages and open databases.</dd></div>
+<div><dt>Your code</dt><dd>Keys left in your GitHub projects, even deleted ones, packages with known holes, risky build steps and who can change your code.</dd></div>
+<div><dt>Your computers</dt><dd>Updates, encryption, firewall, admin accounts, browser add-ons and remote-control apps, on Macs and Linux servers.</dd></div>
+</dl></section>
+<section class="stops"><div><h2>What it stops</h2><p>On Linux servers and sites that use Cloudflare, it spots password guessing, break-in attempts and floods as they happen, and blocks where they come from. Blocks end by themselves, you can undo any of them, and it asks you when it isn't sure. It starts by only watching, until you tell it to stop attacks.</p></div>
+  <figure class="log" aria-label="Example alerts">
+    <figcaption>What an alert looks like</figcaption>
+    <ul><li><time>03:12</time><b>A release was swapped for different code</b></li><li><time>03:40</time><b>New outside code appeared on your website</b></li><li><time>09:05</time><b class="good">Fixed. It was: Your database can be reached from the internet</b></li></ul>
+  </figure>
+</section>
+<section><h2>What it asks you</h2><p>Sentowl tracks {{ total }} risks. It checks {{ auto }} of them by itself. For the rest, a short setup hides what can't affect you, then it asks simple questions, most serious first. Nothing is called safe until it's been checked or answered.</p></section>
+<section><h2>What it won't do</h2><p>It doesn't fix things for you, change your files or settings, or promise you can't be hacked. It only guards things you've proved are yours.</p></section>
+{% endblock %}

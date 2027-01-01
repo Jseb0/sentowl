@@ -1,0 +1,7 @@
+{% extends "form.html" %}{% block title %}Sign up to Sentowl{% endblock %}{% block heading %}Create your account{% endblock %}
+{% block form %}<form method="post">
+<label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required value="{{ email or '' }}">
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" aria-describedby="pw"><p id="pw" class="hint">At least 12 characters. Three random words works well.</p>
+{% if c.signups == 'invite' %}<label for="invite">Invite code</label><input id="invite" name="invite" autocomplete="off" required>{% endif %}
+<label class="tick"><input type="checkbox" name="agree" value="yes" required> <span>I agree to the <a href="/terms">terms</a> and have read the <a href="/privacy">privacy page</a>. I'll only check things I own or have permission to check.</span></label>
+<button>Create account</button></form><p>Already have one? <a href="/login">Log in</a></p>{% endblock %}

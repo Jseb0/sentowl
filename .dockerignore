@@ -1,0 +1,6 @@
+.git
+**/__pycache__
+tests
+tests_hosted
+docs
+deploy/.env

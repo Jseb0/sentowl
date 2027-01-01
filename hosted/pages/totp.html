@@ -1,0 +1,4 @@
+{% extends "form.html" %}{% block title %}Set up the second login step{% endblock %}{% block heading %}Set up the second login step{% endblock %}
+{% block form %}<ol><li>Open an authenticator app on your phone, such as Google Authenticator or the iPhone's Passwords app.</li><li>Scan this picture, or type the key in by hand.</li><li>Type the 6-digit code it shows.</li></ol>
+<img src="{{ qr }}" alt="QR code for your authenticator app" width="220" height="220"><p class="hint">Key: <code>{{ secret }}</code></p>
+<form method="post" action="/settings/totp-on"><input type="hidden" name="csrf" value="{{ csrf }}"><label for="code">Code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required><button>Turn it on</button></form>{% endblock %}

@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # On the Mac this is Apple's own Python, the same one people already have.
+      - run: /usr/bin/python3 --version
+      - run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Try the computer patrol on this machine
+        run: /usr/bin/python3 run.py --check-computer
+      - name: Sentowl checks its own code
+        run: /usr/bin/python3 run.py --check-code .
+      - name: Look up a package that's known to have holes
+        run: |
+          mkdir sample && echo 'django==3.0' > sample/requirements.txt
+          /usr/bin/python3 run.py --check-code sample | tee sample.txt
+          grep -q "A package you use has a known hole" sample.txt
+      - name: Try the GitHub patrol on this project
+        run: |
+          /usr/bin/python3 run.py --check-github "$GITHUB_REPOSITORY" | tee github.txt
+          ! grep -q "hit a problem" github.txt
+          ! grep -q "couldn't be copied" github.txt
+        env:
+          SENTOWL_GITHUB_KEY: ${{ github.token }}

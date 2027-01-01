@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="key" content="__KEY__">
+<title>Sentowl</title>
+<meta name="theme-color" content="#101a38">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<aside class="perch">
+  <div class="owl-box">
+    <svg id="owl" class="owl asleep" viewBox="0 0 160 132" role="img" aria-label="Sentowl is resting">
+      <path class="body" d="M24 14 L52 30 Q80 20 108 30 L136 14 Q146 44 138 76 Q128 126 80 126 Q32 126 22 76 Q14 44 24 14Z"/>
+      <g class="eyes">
+        <circle class="ring" cx="54" cy="64" r="25"/><circle class="ring" cx="106" cy="64" r="25"/>
+        <circle class="iris" cx="54" cy="64" r="18"/><circle class="iris" cx="106" cy="64" r="18"/>
+        <circle class="pupil" cx="54" cy="64" r="9"/><circle class="pupil" cx="106" cy="64" r="9"/>
+      </g>
+      <g class="lids"><path d="M34 66 Q54 82 74 66"/><path d="M86 66 Q106 82 126 66"/></g>
+      <path class="beak" d="M74 82 L86 82 L80 95Z"/>
+    </svg>
+    <div><h1>Sentowl</h1><p id="mood">Not watching yet</p></div>
+  </div>
+  <nav id="sites" aria-label="Your sites"></nav>
+  <form id="add">
+    <label for="address">Check a website</label>
+    <input id="address" name="address" placeholder="yourbusiness.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <label class="tick"><input type="checkbox" id="permission"> <span>I own this site or have permission to check it</span></label>
+    <button type="submit">Check this site</button>
+    <p id="add-error" class="error" role="alert"></p>
+  </form>
+  <div id="account" hidden><a href="/settings">Settings</a><form method="post" action="/logout"><button class="quiet">Log out</button></form></div>
+  <button id="practice" class="quiet">Open the practice shop</button>
+</aside>
+<main id="main" tabindex="-1"></main>
+<p id="say" class="offscreen" role="status"></p>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{% extends "form.html" %}{% block title %}Pick a new password{% endblock %}{% block heading %}Pick a new password{% endblock %}
+{% block form %}<form method="post"><label for="password">New password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="12"><p class="hint">At least 12 characters. Three random words works well.</p><button>Save password</button></form>{% endblock %}

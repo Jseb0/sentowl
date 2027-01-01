@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Save your recovery codes{% endblock %}{% block kind %}narrow{% endblock %}
+{% block main %}<h1>Save these recovery codes</h1><p>The second login step is on. If you lose your phone, each of these works once. You won't see them again.</p><ul class="codes">{% for x in codes %}<li><code>{{ x }}</code></li>{% endfor %}</ul><p><a class="button" href="/app">I've saved them</a></p>{% endblock %}

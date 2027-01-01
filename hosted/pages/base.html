@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sentowl{% endblock %}</title>
+<meta name="theme-color" content="#101a38">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="{% block kind %}{% endblock %}">
+<header>
+  <a class="name" href="/"><svg viewBox="0 0 160 132" aria-hidden="true"><path fill="#3a5088" d="M24 14 L52 30 Q80 20 108 30 L136 14 Q146 44 138 76 Q128 126 80 126 Q32 126 22 76 Q14 44 24 14Z"/><g fill="#f6f2e6"><circle cx="54" cy="64" r="25"/><circle cx="106" cy="64" r="25"/></g><g fill="#f5a81c"><circle cx="54" cy="64" r="18"/><circle cx="106" cy="64" r="18"/></g><g fill="#131c34"><circle cx="54" cy="64" r="9"/><circle cx="106" cy="64" r="9"/></g><path fill="#f6d58c" d="M74 82 L86 82 L80 95Z"/></svg>Sentowl</a>
+  <nav>{% if user %}<a href="/app">Your business</a><a href="/settings">Settings</a><form method="post" action="/logout"><button class="plain">Log out</button></form>
+  {% else %}<a href="/login">Log in</a>{% if c.signups != 'closed' %}<a class="button" href="/signup">Sign up</a>{% endif %}{% endif %}</nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+<footer><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{% if c.contact %}<a href="mailto:{{ c.contact }}">Contact</a>{% endif %}</footer>
+</body>
+</html>

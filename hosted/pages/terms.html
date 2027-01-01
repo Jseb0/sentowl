@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Terms{% endblock %}{% block kind %}text{% endblock %}
+{% block main %}{% if not c.legal_ok %}<p class="draft">Draft. This page hasn't been checked by a lawyer yet.</p>{% endif %}<h1>Terms</h1>
+<p>These are the terms between you and {{ c.business }}{% if c.address %}, {{ c.address }}{% endif %}.</p>
+<h2>What you get</h2><p>Sentowl checks the things you add, explains problems and sends alerts. If you turn on Stop attacks, it also blocks internet addresses for up to 24 hours at a time on servers and Cloudflare sites you connect, and can pause a known crypto miner. It doesn't fix things for you.</p><p>A block can sometimes stop a real visitor. You can undo any block, and choose addresses it must never block.</p>
+<h2>What it can't promise</h2><p>No tool finds everything. A clean report doesn't mean you can't be hacked, and Sentowl doesn't replace a professional security test, backups or insurance. Checks can be late or wrong, and the service can have downtime.</p>
+<h2>What you agree to</h2><ul><li>Only add websites, projects and computers that you own or have written permission to check.</li><li>Don't use Sentowl to find weaknesses in someone else's systems, or to break the law.</li><li>Keep your login safe and turn on the second login step.</li><li>Don't attack or overload the service. If you find a security problem in it, tell us{% if c.contact %} at <a href="mailto:{{ c.contact }}">{{ c.contact }}</a>{% endif %}.</li></ul>
+{% if c.paid %}<h2>Paying</h2><p>After a free {{ c.trial }}-day trial it's {{ c.price_text }}, until you cancel. Cancel any time in Settings.</p>{% endif %}
+<h2>Ending it</h2><p>You can delete your account whenever you like. We can close an account that breaks these terms.</p>
+<h2>If something goes wrong</h2><p>Nothing here limits responsibility that the law says can't be limited. The rest of this section needs to be written by a lawyer before customers pay.</p>{% endblock %}

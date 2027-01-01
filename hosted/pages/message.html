@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block kind %}narrow{% endblock %}
+{% block main %}<h1>{{ title }}</h1><p>{{ text }}</p>{% if link %}<p><a class="button" href="{{ link }}">{{ button }}</a></p>{% endif %}{% endblock %}

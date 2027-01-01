@@ -1,0 +1,8 @@
+# Caddy gets and renews the security certificate by itself.
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 500KB
+	}
+	reverse_proxy app:8000
+}

@@ -1,0 +1,30 @@
+name: Online version
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  attack-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q --require-hashes -r hosted/requirements.txt
+      - run: /tmp/v/bin/python -m unittest discover -s tests_hosted -v
+  real-server:
+    name: Build the real server and use it
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Start it the same way you would
+        run: |
+          printf "DOMAIN='localhost'\nPUBLIC_URL='https://localhost'\nSECRET_KEY='%s'\nSIGNUPS='open'\nTEST_MODE='yes'\nCONTACT_EMAIL='a@example.com'\n" "$(openssl rand -hex 32)" > deploy/.env
+          sh deploy/start.sh
+      - name: Sign up, connect this computer, check a real website
+        run: python3 deploy/try_it.py
+      - name: Attack this machine and check the guard stops it
+        run: sudo --preserve-env=CI /usr/bin/python3 deploy/attack_it.py
+      - if: failure()
+        run: docker compose --env-file deploy/.env -f deploy/compose.yaml logs --tail 80 app

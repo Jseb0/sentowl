@@ -1,0 +1,2 @@
+{% extends "form.html" %}{% block title %}Second login step{% endblock %}{% block heading %}Enter your code{% endblock %}
+{% block form %}<p>Open the authenticator app on your phone, or use one of your recovery codes.</p><form method="post"><label for="code">Code</label><input id="code" name="code" inputmode="text" autocomplete="one-time-code" required autofocus><button>Log in</button></form>{% endblock %}

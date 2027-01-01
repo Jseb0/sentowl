@@ -1,0 +1,24 @@
+name: Check a real site
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: Web address to check, like yourbusiness.com
+        required: true
+      permission:
+        description: I own this site or have permission to check it
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: ${{ inputs.permission }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: python3 run.py --check "$ADDRESS"
+        env:
+          ADDRESS: ${{ inputs.address }}
