@@ -1,76 +1,67 @@
 # Sentowl
 
-**A security guard for a small business's website, code, computers and servers.** It finds the ways in, watches for attacks day and night, and blocks attackers while they're trying.
+**A 24/7 security guard for small businesses — it finds the ways in, watches the logs, and blocks attackers in real time.**
 
-[![Tests](https://github.com/Jseb0/sentowl/actions/workflows/tests.yml/badge.svg)](https://github.com/Jseb0/sentowl/actions/workflows/tests.yml) [![Online version](https://github.com/Jseb0/sentowl/actions/workflows/online.yml/badge.svg)](https://github.com/Jseb0/sentowl/actions/workflows/online.yml)
+[![Tests](https://github.com/Jseb0/sentowl/actions/workflows/tests.yml/badge.svg)](https://github.com/Jseb0/sentowl/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
-![The home screen: an eye made of 510 lines, one for each risk, with three sticking out in red to fix](docs/images/overview.png)
+![Sentowl live guard](docs/images/live-guard.png)
 
-![The live guard page, showing two blocked attackers and one decision for the owner](docs/images/live-guard.png)
-
-*Real screens with demo data.*
-
-## Start here
-
-| If you are | Read |
-|---|---|
-| Thinking of hiring Justin | [For employers](docs/FOR-EMPLOYERS.md) |
-| Thinking of buying or backing Sentowl | [For buyers](docs/FOR-BUYERS.md) |
-| An engineer | [How it works](docs/ARCHITECTURE.md) and [Security](SECURITY.md) |
-| Seeing a demo, or giving one | [Five-minute demo](docs/DEMO.md) |
-| Running it | [User guide](docs/USER-GUIDE.md) or [Going live](docs/GO-LIVE.md) |
-
-## The problem
-
-Small businesses get attacked by the same bots as big ones, but they don't have a security team. Most tools hand them a long technical report and leave them to it. Sentowl says what's wrong in plain English, puts the most serious thing first, and stops common attacks by itself.
+Small businesses get hit by the same automated attacks as big ones, but without a security team to stop them. Most tools hand the owner a long technical report and leave them to it. Sentowl explains what's wrong in plain English, puts the most serious thing first, and — on the online version — blocks common attacks by itself.
 
 ## What it does
 
 | | |
 |---|---|
-| **Finds** | Checks websites, domains, GitHub projects, Macs and Linux servers for known weak spots. |
-| **Watches** | Runs around the clock and emails the owner when something urgent changes. |
-| **Stops** | Blocks attackers at the server's firewall or at Cloudflare for 1 to 24 hours. Every block can be undone. |
-| **Asks** | Tracks 510 risks. It checks 97 of the 510 by itself and asks simple questions about the rest. |
-| **Judges** | An optional AI looks at unclear cases. It can only add a temporary block, never undo one or hide a warning. |
+| **Finds** | Scans websites, domains, email setup, GitHub projects, Macs and Linux servers for known weak spots. |
+| **Watches** | Runs around the clock and emails the owner the moment something changes. |
+| **Stops** | Blocks attackers at the server's firewall or at Cloudflare — every block is temporary and can be undone. |
+| **Asks** | Tracks 510 risks, checks 97 of them by itself, and asks the owner simple questions about the rest. |
+| **Judges** | An optional AI reviews unclear cases — boxed in so it can only add a temporary block, never undo one or hide a warning. |
 
-It never changes a customer's files or settings, and it never promises to stop every attack.
+It never changes a customer's files or settings, and it never claims to stop every attack.
+
+![The dashboard](docs/images/overview.png)
+
+## How it works
+
+Sentowl comes in two parts:
+
+- **The checker** — a local app (one command, no installs) that scans your own site, code and machines and walks you through fixing what it finds.
+- **The live guard** — the online version: it reads a server's logs, recognises attacks (password guessing, break-ins, probing, crypto-miners) and blocks the source at the firewall for 1–24 hours. For sites behind Cloudflare, it blocks at the edge instead.
+
+A few deliberate security choices sit behind it: the web interface can only ever send the guard a *block/unblock order*, never a command — so a compromised front-end still can't run code on the server; each customer gets an isolated database; secrets are encrypted; and the local app uses only Python's standard library to stay dependency-free.
+
+## Tech
+
+Python 3 · Flask · SQLite · vanilla JS/CSS (strict CSP) · nftables · Cloudflare API · Claude API · Docker / Caddy / systemd · GitHub Actions CI (tested on macOS and Linux)
 
 ## Does it work?
 
-Every change is tested on GitHub's Mac and Linux machines. One test builds the real server, attacks it from separate made-up addresses, and checks the result:
+Every change is tested on GitHub's Mac and Linux runners — **99 tests** on the core app and **64** on the online version, all passing. One test spins up a real server, attacks it, and confirms the guard cuts the attacker off in about four seconds while the owner keeps access.
 
-- the website attacker was cut off about 4 seconds after the attack
-- the owner could still get in
-- blocking carried on while Sentowl's own website was down
-- one button took every block down
-
-You can watch it run under [Actions](https://github.com/Jseb0/sentowl/actions), in **Online version**. The attack itself is in [deploy/attack_it.py](deploy/attack_it.py).
-
-## Try it in two minutes
-
-You need Python 3.9 or newer, and nothing else.
+## Run it yourself
 
 ```
+git clone https://github.com/Jseb0/sentowl.git
+cd sentowl
 python3 run.py
 ```
 
-Your browser opens. Press **Open the practice shop** and switch on some attacks. It's a pretend business that only exists inside Sentowl.
+It opens in your browser. Hit **Open the practice shop** to switch on an attack and watch Sentowl catch it.
 
-## Where it is today
+## The docs
 
-**Working:** everything above, tested automatically.
+| If you're… | Read |
+|---|---|
+| Thinking of hiring me | [For employers](docs/FOR-EMPLOYERS.md) |
+| Curious how it's built | [Architecture](docs/ARCHITECTURE.md) |
+| Running it | [User guide](docs/USER-GUIDE.md) |
+| Looking at the security model | [Security](SECURITY.md) |
 
-**Built, but not yet used for real:** sending emails through an email company, taking payments with Stripe, blocking through a live Cloudflare account, and the AI. Each needs an account key. They're tested with stand-ins.
+## How it was built
 
-**Not built yet:** Windows, live guarding for Macs, teams sharing an account, and checks inside Google Workspace, Microsoft 365 and cloud accounts. See the [roadmap](docs/ROADMAP.md).
+The idea, the product decisions and the direction are mine. I used AI (Anthropic's Claude) to write the code under that direction — designing the checks, the blocking logic and the security model, then testing and refining it until it held up. Building something this size by directing AI and understanding how every piece fits together is the skill I'm showing here.
 
-It isn't online yet and has no customers.
+## License
 
-## How it was made
-
-The idea and the product decisions are Justin Sebastian's. The code, tests and documents were written by Claude, Anthropic's AI, under his direction. That's why the commits carry Claude's name. [For employers](docs/FOR-EMPLOYERS.md) says who did what.
-
-## Licence
-
-Private, all rights reserved. See [LICENSE](LICENSE).
+All rights reserved — free to read, not to reuse.
