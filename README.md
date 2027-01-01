@@ -15,7 +15,7 @@ Small businesses get hit by the same automated attacks as big ones, but without 
 | **Finds** | Scans websites, domains, email setup, GitHub projects, Macs and Linux servers for known weak spots. |
 | **Watches** | Runs around the clock and emails the owner the moment something changes. |
 | **Stops** | Blocks attackers at the server's firewall or at Cloudflare — every block is temporary and can be undone. |
-| **Asks** | Tracks 510 risks, checks 97 of them by itself, and asks the owner simple questions about the rest. |
+| **Asks** | Checks 97 of the 510 risks by itself, and asks the owner simple questions about the rest. |
 | **Judges** | An optional AI reviews unclear cases — boxed in so it can only add a temporary block, never undo one or hide a warning. |
 
 It never changes a customer's files or settings, and it never claims to stop every attack.
@@ -37,7 +37,7 @@ Python 3 · Flask · SQLite · vanilla JS/CSS (strict CSP) · nftables · Cloudf
 
 ## Does it work?
 
-Every change is tested on GitHub's Mac and Linux runners — **99 tests** on the core app and **64** on the online version, all passing. One test spins up a real server, attacks it, and confirms the guard cuts the attacker off in about four seconds while the owner keeps access.
+Every change is tested on GitHub's Mac and Linux runners — **99 tests** on the core app and **64** on the online version. One test spins up a real server, attacks it, and confirms the guard cuts the attacker off in about four seconds while the owner keeps access.
 
 ## Run it yourself
 
@@ -58,9 +58,9 @@ It opens in your browser. Hit **Open the practice shop** to switch on an attack 
 | Running it | [User guide](docs/USER-GUIDE.md) |
 | Looking at the security model | [Security](SECURITY.md) |
 
-## How it was built
+## Why I built it
 
-The idea, the product decisions and the direction are mine. I used AI (Anthropic's Claude) to write the code under that direction — designing the checks, the blocking logic and the security model, then testing and refining it until it held up. Building something this size by directing AI and understanding how every piece fits together is the skill I'm showing here.
+Small businesses get hit by the same automated attacks as big ones, but they can't afford a security team — so most just hope for the best. I wanted to build something real for them: not a demo, a tested, deployable product. The idea and every product decision were mine — full coverage of 510 risks, a guard that warns and blocks but never "fixes", and as much automated as possible. I directed the build, tested it against my own live site, and took it all the way to something that passes on CI and holds up to a real attack.
 
 ## License
 
