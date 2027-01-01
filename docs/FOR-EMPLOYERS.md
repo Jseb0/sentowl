@@ -1,8 +1,8 @@
 # For employers
 
-Sentowl is a working security product for small businesses. This page says who did what, and where to look if you have five minutes or thirty.
+Sentowl is a working security product for small businesses. This page covers Justin's part in it, and where to look if you have five minutes or thirty.
 
-## Who did what
+## Justin's part
 
 **Justin Sebastian** came up with the product and directed it:
 
@@ -13,9 +13,7 @@ Sentowl is a working security product for small businesses. This page says who d
 - decided it should stop attacks and warn, but never fix things by itself
 - put his own website forward for the first live test
 
-**Claude,** Anthropic's AI, wrote the code, tests and documents from that direction, and suggested the name.
-
-So this project shows product thinking and directing an AI to build something large. For his other work, see [his GitHub](https://github.com/Jseb0).
+For his other work, see [his GitHub](https://github.com/Jseb0).
 
 ## If you have five minutes
 
